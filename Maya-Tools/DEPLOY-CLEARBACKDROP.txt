@@ -1,0 +1,20 @@
+DEPLOY CLEARBACKDROP UNTUK MAYA TOOLS
+
+1. Buka dashboard Vercel dan pilih project mayatools.
+2. Pastikan Root Directory mengarah ke folder project Maya-Tools (isi folder: package.json, api/, public/, src/).
+3. Buka Settings > Environment Variables.
+4. Tambahkan variable:
+   Name  : CLEARBACKDROP_API_KEY
+   Value : (API key ClearBackdrop milikmu)
+   Pilih Production. Tambahkan Preview/Development jika dipakai.
+5. Save, lalu buka Deployments dan lakukan Redeploy deployment terbaru.
+6. Setelah deploy, tes endpoint dengan mengirim satu gambar melalui fitur hapus background Maya.
+
+Jangan mengirim API key ke chat atau menaruhnya di source code. Key hanya disimpan di Vercel Environment Variables.
+
+Alur runtime:
+- ClearBackdrop API menjadi pilihan pertama.
+- Sisa kuota per jam <= 10 memunculkan peringatan; proses saat itu tetap diselesaikan oleh API.
+- HTTP 429, gangguan jaringan, atau HTTP 5xx memicu fallback ke model lokal.
+- Jika model lokal belum tersedia di perangkat, Maya menampilkan progres unduhan.
+- HTTP 401/403 atau variable server belum disetel akan ditampilkan sebagai kesalahan konfigurasi, bukan dianggap kuota habis.
